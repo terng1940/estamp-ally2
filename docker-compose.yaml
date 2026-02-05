@@ -1,0 +1,24 @@
+version: '3.4'
+ 
+services:
+  mrta-web-ally-v2-prod:
+    container_name: mrta-web-ally-v2-prod
+    image: mrta-web-ally-v2-prod
+    restart: always
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      args:
+        VITE_MODE: production
+    ports:
+      - 8006:5173
+    env_file:
+      - .env.production
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5173 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  mrta-parking-network-web-ally:
+    driver: bridge

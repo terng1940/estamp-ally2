@@ -1,0 +1,19 @@
+.containerWrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    .selectParkingList {
+        width: 70%;
+        padding: 32px;
+        .selectParkingItem {
+            background-color: #003049;
+            color: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: background-color 0.3s ease;
+        }
+    }
+}
