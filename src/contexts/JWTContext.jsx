@@ -63,20 +63,28 @@ export const JWTProvider = ({ children }) => {
     useEffect(() => {
         const init = async () => {
             try {
-                const serviceToken = window.localStorage.getItem('serviceToken');
-                if (serviceToken && verifyToken(serviceToken)) {
-                    setSession(serviceToken);
-                    me();
-                } else {
-                    dispatch({
-                        type: LOGOUT
-                    });
-                }
-            } catch (err) {
-                console.error(err);
+                // const serviceToken = window.localStorage.getItem('serviceToken');
+                // if (serviceToken && verifyToken(serviceToken)) {
+                //     setSession(serviceToken);
+                //     me();
+                // } else {
+                //     dispatch({
+                //         type: LOGOUT
+                //     });
+                // }
+
                 dispatch({
-                    type: LOGOUT
+                    type: LOGIN,
+                    payload: {
+                        isLoggedIn: true,
+                        user: { name: 'Mock User', role: 'admin' }
+                    }
                 });
+            } catch (err) {
+                // console.error(err);
+                // dispatch({
+                //     type: LOGOUT
+                // });
             }
         };
 
@@ -84,29 +92,30 @@ export const JWTProvider = ({ children }) => {
     }, []);
 
     const me = async () => {
-        const parkCode = getParkCode();
-        const body = new UserMeRequestDto({
-            parkCode: parkCode
-        });
-        const response = await axios.get(ApiPaths.me, { params: body.toJSON() });
-        const { status, data } = response;
-        if (status != 200) {
-            setSession(null);
-            dispatch({
-                type: LOGOUT
-            });
-            return;
-        }
-        const resData = data?.data;
-        const permissions = resData.permissions;
-        setPermissions(permissions);
-        dispatch({
-            type: LOGIN,
-            payload: {
-                isLoggedIn: true,
-                user: resData
-            }
-        });
+        // const parkCode = getParkCode();
+        // const body = new UserMeRequestDto({
+        //     parkCode: parkCode
+        // });
+        // const response = await axios.get(ApiPaths.me, { params: body.toJSON() });
+        // const { status, data } = response;
+        // if (status != 200) {
+        //     setSession(null);
+        //     dispatch({
+        //         type: LOGOUT
+        //     });
+        //     return;
+        // }
+        // const resData = data?.data;
+        // const permissions = resData.permissions;
+        // setPermissions(permissions);
+        // dispatch({
+        //     type: LOGIN,
+        //     payload: {
+        //         isLoggedIn: true,
+        //         user: resData
+        //     }
+        // });
+        return;
     };
 
     const login = async (email, password) => {

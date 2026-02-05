@@ -24,10 +24,10 @@ axiosServices.interceptors.request.use(
 axiosServices.interceptors.response.use(
     (response) => response,
     (error) => {
-        if (error.response.status === 401 && !window.location.href.includes('/login')) {
-            window.location.pathname = '/login';
-        }
-        return error?.response;
+        // if (error.response.status === 401 && !window.location.href.includes('/login')) {
+        //     window.location.pathname = '/login';
+        // }
+        // return error?.response;
     }
 );
 
